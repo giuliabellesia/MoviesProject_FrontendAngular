@@ -1,4 +1,8 @@
 import { Component } from '@angular/core';
+import { Movie } from '../models/Movie';
+import { MovieApiService } from '../../services/movie-api.service';
+import { Subscription } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-movie-list',
@@ -9,4 +13,36 @@ import { Component } from '@angular/core';
 })
 export class MovieListComponent {
 
+  // definiamo un metodo che salva in un attributo di classe il risultato di getMovieList()
+  movieList!: Movie[]; //!: il dato all’inizio può non essere inizializzato
+  private subscription: Subscription = new Subscription();
+
+  //servizio passato al costruttore e diventa disponibile come attributo di classe
+  constructor(private api:MovieApiService){}
+
+  //Gestiamo le subscription al metodo del servizio e invochiamo la funzione di retrieve dei dati nel metodo ngOnInit().
+  //getmovieList è sottoscritto a un observable 
+  ngOnInit(): void {
+    this.onGetMovieList();
+
+  }
+    onGetMovieList(): void {
+    this.subscription.add(
+      this.api.getMovieList().subscribe({
+        next: (movieList: Movie[]): void => {
+          this.movieList = movieList;
+        },
+        error: (e: HttpErrorResponse) => {
+          throw Error(
+            `Cannot connect to API: Error: ${e.status} - ${e.message}`
+          );
+        }
+      })
+    );
+  }
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
+
 }
+
