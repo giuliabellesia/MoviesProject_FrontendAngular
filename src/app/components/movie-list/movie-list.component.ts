@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Movie } from '../models/Movie';
+import { Movie } from '../../models/Movie';
 import { MovieApiService } from '../../services/movie-api.service';
 import { Subscription } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
