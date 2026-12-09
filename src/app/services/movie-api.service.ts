@@ -22,4 +22,11 @@ export class MovieApiService {
   }
   //ora dobbiamo mandare questi el a movie list che li organizza e renderizza, 
   // cioè se qua abbiamo definito funzione, in movielist la chiameremo
+
+  deleteMovie(movieId: number): Observable<Movie> {
+    return this.http.delete<Movie>(`${this.API_URL}/movies/${movieId}/`)
+  }
+  //riceve movieId param numerico
+  //da questo url riceve dato observable, che eliminiamo 
+  // e ritorniamo - così chi chiama il metodo può chiamare subscribe(?)
 }

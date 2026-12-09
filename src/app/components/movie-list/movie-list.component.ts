@@ -46,5 +46,22 @@ export class MovieListComponent {
     this.subscription.unsubscribe();
   }
 
+  //colleghiamo metodo service a questo componente
+  onDeleteMovie(movieId: number): void {
+    this.subscription.add(
+      this.api.deleteMovie(movieId).subscribe({
+        error: (e: HttpErrorResponse) => {
+          throw Error(
+              `Cannot connect to API: Error: ${e.status} - ${e.message}`
+            );
+        },
+
+        complete: () => {
+          this.onGetMovieList();
+        }
+      })
+    );
+  }
+
 }
 
