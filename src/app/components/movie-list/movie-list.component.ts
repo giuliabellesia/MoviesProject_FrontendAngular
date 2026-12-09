@@ -1,20 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Movie } from '../../models/Movie';
 import { MovieApiService } from '../../services/movie-api.service';
 import { Subscription } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
+import { MovieItemComponent } from './movie-item/movie-item.component';
 
 @Component({
   selector: 'app-movie-list',
   standalone: true,
-  imports: [],
+  imports: [MovieItemComponent],
   templateUrl: './movie-list.component.html',
   styleUrl: './movie-list.component.css'
 })
 export class MovieListComponent {
 
   // definiamo un metodo che salva in un attributo di classe il risultato di getMovieList()
-  movieList!: Movie[]; //!: il dato all’inizio può non essere inizializzato
+  movieList = signal<Movie[]>([]); //movieList!: Movie[]; //!: il dato all’inizio può non essere inizializzato
   private subscription: Subscription = new Subscription();
 
   //servizio passato al costruttore e diventa disponibile come attributo di classe
@@ -30,7 +31,7 @@ export class MovieListComponent {
     this.subscription.add(
       this.api.getMovieList().subscribe({
         next: (movieList: Movie[]): void => {
-          this.movieList = movieList;
+          this.movieList.set(movieList);
         },
         error: (e: HttpErrorResponse) => {
           throw Error(

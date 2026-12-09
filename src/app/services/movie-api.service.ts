@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class MovieApiService {
-  readonly API_URL: string = 'http://localhost:8000/api/v1/movies' 
+  readonly API_URL: string = 'http://localhost:8000/api/v1'
   //readonly pk non dev'essere accessibile e 
   // non dev'essere modificata all'esterno di movie api
 
