@@ -4,6 +4,7 @@ import { MovieApiService } from '../../services/movie-api.service';
 import { Subscription } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MovieItemComponent } from './movie-item/movie-item.component';
+//come importo icona? poi devo metterla nel template
 
 @Component({
   selector: 'app-movie-list',
