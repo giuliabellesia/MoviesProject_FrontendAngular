@@ -7,8 +7,8 @@ import { Movie } from '../../../models/Movie';
   selector: 'app-movie-modal',
   standalone: true,
   imports: [ReactiveFormsModule],
-  templateUrl: './movie-modal.html',
-  styleUrl: './movie-modal.css'
+  templateUrl: './movie-modals.html',
+  styleUrl: './movie-modals.css'
 })
 export class MovieModal {
   addMovieForm: FormGroup;
