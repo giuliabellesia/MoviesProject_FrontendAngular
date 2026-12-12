@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {Movie} from '../models/Movie'; //lo andiamo a prendere dal be
 import { Observable } from 'rxjs';
+import {StreamingChannel} from '../models/StreamingChannel';
 
 @Injectable({
   providedIn: 'root'
@@ -27,6 +28,18 @@ export class MovieApiService {
     return this.http.delete<Movie>(`${this.API_URL}/movies/${movieId}/`)
   }
   //riceve movieId param numerico
-  //da questo url riceve dato observable, che eliminiamo 
-  // e ritorniamo - così chi chiama il metodo può chiamare subscribe(?)
+  //da questo url riceve dato observable, che eliminiamo e returniamo
+  //così chi chiama il metodo, può chiamare anche subscribe: 
+  // this.api.deleteMovie(movieId).subscribe({ 
+  // pk qua ci vuole obj js per farci azioni di errore, next e complete }
+
+  getChannelList(): Observable<StreamingChannel[]> {
+    return this.http.get<StreamingChannel[]>( `${this.API_URL}/movies/channels/`)
+  };
+
+  addMovie(movie: Movie): Observable<Movie> {
+    return this.http.post<Movie>(`${this.API_URL}/movies/`, movie)
+  }
+  // passiamo come parametro addizionale anche il Movie che vogliamo creare, 
+  // ovvero il body, come richiesto dal metodo POST
 }

@@ -3,6 +3,14 @@
     <!--<a href="" ></a>-->
 </header>
 
+<div>
+   <button type="button">
+      <span class="fa-solid fa-add"></span>
+      Add film
+    </button>
+    <app-movie-modal [channelList]="channelList()"></app-movie-modal>
+</div>
+
 <div class="row">
   <div class="col-12">
     <div id="movies" class="shadow p-4 rounded">
@@ -11,14 +19,15 @@
       </div>
       <hr />
       <div class="movie-container">
-        @for(movie of movieList(); track $index){
+        @for(movie of movieList(); track movie.id){
             <app-movie-item 
             [movie]="movie"
             (deleteMovieEvent)="onDeleteMovie(movie.id)">
             <!--qua non recuperiamo movie con $event, ma prendiamo id del movie a cui arriva-->
             </app-movie-item>
             <!--passiamo al componente MovieItem l’elemento movie di movieList con property binding-->
-        }@empty {
+            
+          }@empty {
             <p>No movies found</p>
         }
       </div>
