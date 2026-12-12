@@ -7,10 +7,10 @@ import { Movie } from '../../../models/Movie';
   selector: 'app-movie-modal',
   standalone: true,
   imports: [ReactiveFormsModule],
-  templateUrl: './movie-modals.html',
-  styleUrl: './movie-modals.css'
+  templateUrl: './movie-modals.component.html',
+  styleUrl: './movie-modals.component.css'
 })
-export class MovieModal {
+export class MovieModal{
   addMovieForm: FormGroup;
   
   channelList: InputSignal<StreamingChannel[]> =
