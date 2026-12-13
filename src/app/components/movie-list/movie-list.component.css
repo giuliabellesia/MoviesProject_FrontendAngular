@@ -10,3 +10,22 @@
     gap: 1.5rem;
   }
 }
+.icon-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  width: 10rem;
+  height: 3rem;
+  left: -4rem;
+}
+.text-button{
+  color: rgb(221, 6, 6);
+  font-weight: 500;
+  position: absolute;
+  top: 45%;
+  left: 85%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}

@@ -7,15 +7,19 @@
         <h2 class="fw-bold">Film</h2>
         <div>
           <button type="button"
+          class="icon-button"
           data-bs-toggle="modal"
           data-bs-target="#addMovieModal">
               <i 
-              class="fa-thin fa-circle-plus fa-width-auto" 
+              class="fa-solid fa-circle-plus fa-width-auto fa-2x" 
               style="color: rgb(221, 6, 6);"
               ></i>
-              Add film
+              <span class="text-button">Add film</span>
           </button>
-          <app-movie-modal [channelList]="channelList()"></app-movie-modal>
+          <app-movie-modal
+            [channelList]="channelList()"
+            (addMovieEvent)="onAddMovie($event)"
+          ></app-movie-modal>
         </div>
       </div>
       <hr />
