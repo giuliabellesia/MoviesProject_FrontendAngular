@@ -45,7 +45,13 @@
               id="channel" 
               class="form-control" 
               formControlName="streaming_channel">
+              <!-- dovresti mettere solo 
+               <option value="" disabled>Seleziona un canale</option>
+               ora metto manualemnte per prova-->
               <option selected>---</option>
+              <option selected>Netflix</option>
+              <option selected>Disney+</option>
+              <option selected>Amazon Prime Video</option>
               @for (channel of channelList(); track $index) {
                 <option value={{channel.id}}>{{channel.name}}</option>
               }
