@@ -1,5 +1,5 @@
 * {
-  color: #464c52;
+  color: #000101;
   box-sizing: border-box;
 }
 #headerBackground {
@@ -7,6 +7,6 @@
     background-size: cover;
     opacity: 0.9;
     margin: 0;
-    height: 35vh;
+    height: 50vh;
     width: 100%;
 }
