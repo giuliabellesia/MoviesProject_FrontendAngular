@@ -34,7 +34,7 @@ export class MovieApiService {
   // pk qua ci vuole obj js per farci azioni di errore, next e complete }
 
   getChannelList(): Observable<StreamingChannel[]> {
-    return this.http.get<StreamingChannel[]>( `${this.API_URL}/movies/channels/`)
+    return this.http.get<StreamingChannel[]>(`${this.API_URL}/streaming-channel/`)
   };
 
   addMovie(movie: Movie): Observable<Movie> {
