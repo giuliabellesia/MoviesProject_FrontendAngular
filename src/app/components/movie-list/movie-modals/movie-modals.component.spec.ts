@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MovieModal } from './movie-modals.component';
 
-import { MovieModalsComponent } from './movie-modals.component';
-
-describe('MovieModalsComponent', () => {
-  let component: MovieModalsComponent;
-  let fixture: ComponentFixture<MovieModalsComponent>;
+describe('MovieModal', () => {
+  let component: MovieModal;
+  let fixture: ComponentFixture<MovieModal>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MovieModalsComponent]
+      imports: [MovieModal]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(MovieModalsComponent);
+    fixture = TestBed.createComponent(MovieModal);
+    fixture.componentRef.setInput('channelList', []);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
